@@ -1,9 +1,17 @@
-const button = document.getElementById('action-btn');
-const statusText = document.getElementById('status-text');
 
-let clickCount = 0;
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-button.addEventListener('click', () => {
-    clickCount++;
-    statusText.textContent = `You clicked the button ${clickCount} time(s)!`;
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+
+  menuBtn.textContent =
+    navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
 });
